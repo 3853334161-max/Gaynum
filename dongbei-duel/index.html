@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dongbei Duel · Nai Long &amp; Doubao</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae9e2;color:#283635;font-family:"Trebuchet MS","Segoe UI",sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #294e94;outline-offset:3px}button:disabled{cursor:default}#game{container-type:inline-size;width:min(100vw,177.7778dvh);aspect-ratio:16/9;background:#f9f7ef;position:relative;display:grid;grid-template-rows:10% 51% 39%;overflow:hidden}header{padding:0 2.5cqw;display:flex;align-items:center;justify-content:space-between;background:#fbfaf4;border-bottom:1px solid #c7d2c4}.brand,nav,.row,.name,.turn,.mini{display:flex;align-items:center}.brand{gap:.75cqw;font-weight:900;font-size:1.75cqw;letter-spacing:-.06em}.brand svg{width:2.9cqw;height:2.9cqw}.brand small{border-left:1px solid #b9c4b8;padding-left:1cqw;margin-left:.45cqw;font:600 .9cqw monospace;letter-spacing:.08em;color:#576d66}.han{font:500 .86cqw/1.3 "Segoe UI",sans-serif;color:#536960;letter-spacing:.035em}.brand .han{display:block;font-size:.73cqw}nav{gap:.55cqw}.tool,.next{border:1px solid #c3cec4;background:#f2f4ed;border-radius:2cqw;padding:.42cqw .95cqw;font-weight:700;font-size:1.07cqw}.tool .han{margin-left:.35cqw;font-size:.75cqw}.tool:hover,.next:hover{background:#dce8dc}
+#arena{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#a4d7cf 0%,#cce8d9 58%,#f4e4b7 98%)}.land,.dust,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.dust{background-image:radial-gradient(ellipse,#fffbd7 0 1.5px,transparent 2.5px),radial-gradient(ellipse,#fff 0 1px,transparent 2px);background-size:9cqw 6cqw,13cqw 8cqw;animation:drift 14s linear infinite;opacity:.55}@keyframes drift{to{background-position:9cqw -6cqw,-13cqw -8cqw}}
+.hud{position:absolute;background:#fffcf0f5;border:1px solid #9eaea1;border-radius:1cqw;box-shadow:0 .35cqw .9cqw #466c6124;width:24cqw;padding:.65cqw 1.05cqw;transition:opacity .5s}.enemy{left:3%;top:9%}.ally{right:3%;bottom:8%}.name{justify-content:space-between;font-weight:900;font-size:1.72cqw;letter-spacing:-.04em}.name small{font:700 .84cqw monospace;letter-spacing:0;background:#e9eee2;padding:.23cqw .45cqw;border-radius:.4cqw}.hud .han{font-size:.88cqw;margin-left:.35cqw}.hp{display:flex;align-items:center;gap:.5cqw;margin-top:.46cqw;font:700 .9cqw monospace}.bar{flex:1;height:.55cqw;border-radius:100px;background:#dbe3d4;overflow:hidden}.bar i{display:block;width:100%;height:100%;background:#398c58;transition:width .55s ease,background .55s}
+.actor{position:absolute;bottom:0;left:19%;width:25%;height:76%;transform-origin:50% 100%;transition:left 1.35s cubic-bezier(.25,.8,.2,1),bottom 1.35s,width 1.35s,height 1.35s}.actor>svg{width:100%;height:100%;overflow:visible;transform-origin:50% 92%}#dou{left:61%;bottom:24%;height:72%;width:22%}.idle>svg,.asking>svg{animation:bob 3s ease-in-out infinite}.asking>svg{animation-delay:-1.2s}@keyframes bob{50%{transform:translateY(-2.5%) scale(1.013,.984)}}.blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}.pupils{animation:look 3s ease-in-out infinite alternate}@keyframes look{to{transform:translateX(-2px)}}@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}
+.attackLunge>svg{animation:lunge .65s both}@keyframes lunge{18%{transform:scale(.95,1.04) translateX(-6%)}55%{transform:translate(24%,-13%) rotate(8deg)}}.hitFlash>svg{animation:hit .55s both}@keyframes hit{20%{filter:brightness(1.8);transform:translate(12%,-5%) rotate(10deg)}60%{transform:translateX(-4%) rotate(-4deg)}}.jitter>svg{animation:jitter .08s alternate infinite}@keyframes jitter{to{transform:translateX(-5%) rotate(3deg)}}.counterAttack>svg{animation:counter .65s both}@keyframes counter{45%{transform:translate(-21%,9%) rotate(-12deg)}}.hitAndRise>svg{animation:rise 1.4s both}@keyframes rise{12%{filter:brightness(1.6);transform:translate(-9%,0) rotate(-12deg)}38%{transform:scale(1.09,.74) rotate(-6deg)}68%{transform:translateY(-14%) scale(.96,1.08)}88%{transform:scale(1.03,.95)}}.armHug{opacity:0}.hugging .armHug{opacity:1}.hugging .loose{opacity:0}.end #nai{left:35%;width:22%;bottom:1%;height:61%;z-index:2}.end #dou{left:47%;width:21%;bottom:2%;height:62%}.hugging>svg{animation:sway 2.4s 1.2s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2deg) translateY(-1%)}}.end .hud{opacity:0}.end .platform{opacity:.35}.platform{transition:opacity .6s}#fx{z-index:3}.shaking .land{animation:shake .34s}@keyframes shake{25%,75%{transform:translateX(-.45cqw)}50%{transform:translateX(.45cqw)}}
+#closing{position:absolute;top:4%;left:15%;width:70%;text-align:center;z-index:4;pointer-events:none}#closing h1{font:900 3.6cqw/.98 "Arial Black",system-ui;margin:0;color:#22423e;letter-spacing:-.065em;text-shadow:0 .12cqw #fff4cb}#closing .han{font-size:1.05cqw}#quote{position:absolute;bottom:19%;left:6%;max-width:27%;background:#fff9dc;padding:.7cqw 1.1cqw;border-radius:1cqw 1cqw .12cqw 1cqw;box-shadow:0 .25cqw .7cqw #315a4a20;font-size:1.3cqw;font-weight:bold;z-index:4}#quote small{display:block;font-size:.83cqw;font-weight:500}
+footer{padding:1.35cqw 2.4cqw 1.5cqw;display:grid;grid-template-columns:.94fr 1.12fr;gap:1.8cqw;background:#f9f7ee;border-top:1px solid #b8c6b8}.panel{background:#fffdf5;border:1px solid #c7d0c3;border-radius:1.15cqw;padding:1.1cqw 1.4cqw;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 .2cqw 0 #e1e4d6}.turn{gap:.7cqw;font:700 .91cqw monospace;color:#315e50;letter-spacing:.035em}.turn span:first-child{color:white;background:#325e50;padding:.32cqw .6cqw;border-radius:1cqw}.pips{display:flex;gap:.3cqw;margin-left:auto}.pips i{height:.42cqw;width:1.3cqw;background:#d9dfd4;border-radius:1em}.pips .lit{background:#548e74}#clue{font:650 1.75cqw/1.23 "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:-.026em;margin:.4cqw 0}.translation{font-size:1.11cqw;line-height:1.25;margin:0;color:#415d55}.translation small{display:block;font-size:.91cqw;color:#63766e;margin-top:.15cqw}.next{align-self:flex-start;background:#315c4e;color:white;font-size:.99cqw;margin-top:.4cqw;padding:.35cqw .8cqw}.next:hover{background:#234c40}
+.commands{display:grid;grid-template-rows:auto 1fr;gap:.55cqw}.row{justify-content:space-between}.row h2{margin:0;font-size:1.32cqw;letter-spacing:-.03em}.row small{font:600 .84cqw monospace;color:#69786d}.deck{display:grid;grid-template-columns:1fr 1fr;gap:.65cqw}.move{--tone:#34785c;--wash:#e1efdc;border:1px solid #bfccba;background:#fffdf7;border-radius:.85cqw;text-align:left;padding:.65cqw .9cqw;display:grid;grid-template-columns:3.1cqw 1fr;align-items:center;gap:.7cqw;box-shadow:0 .18cqw 0 #d2d7c9;transition:transform .18s,background .18s}.move:nth-child(2){--tone:#8b692b;--wash:#f7ebbe}.move:nth-child(3){--tone:#a4532e;--wash:#f7debd}.move:nth-child(4){--tone:#795777;--wash:#ecdfed}.move:not(:disabled):hover{background:var(--wash);transform:translateY(-2px)}.move.correct{background:var(--wash);border-color:var(--tone)}.move.miss{border-color:#c77767;background:#fff0e8}.icon{display:grid;place-items:center;background:var(--wash);color:var(--tone);width:3.1cqw;height:3.1cqw;border-radius:.85cqw}.icon svg{width:72%;height:72%}.word{font-size:1.95cqw;font-weight:800;letter-spacing:.03em}.py{font:600 .98cqw monospace;color:var(--tone);margin-left:.5cqw}.hook{display:block;font-size:1.02cqw;color:#455950}.paused{opacity:.78}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+body, #clue {font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.name small{text-align:center}.name small span,.round-label small{display:block;font:500 .74cqw/1.25 "Segoe UI",sans-serif}
+.hp small{font-size:.72cqw}.round-label{display:grid;text-align:center;gap:.25cqw}.turn span:first-child{display:inline-block}
+.move{position:relative}.move::after{content:attr(data-key);position:absolute;right:.7cqw;top:.55cqw;border:1px solid #cad3c7;color:#677b6d;border-radius:.28cqw;font:600 .85cqw/1.5 monospace;width:1.28cqw;text-align:center}
+#dou svg>g:first-of-type{animation:floatCode 3.4s ease-in-out infinite alternate}#dou svg>g:nth-of-type(2){animation:floatCode 4.6s -.8s ease-in-out infinite alternate-reverse}
+@keyframes floatCode{to{transform:translate(2px,-8px)}}
+@media(prefers-reduced-motion:reduce){#dou svg>g{animation:none!important}}
+/* Moorland theatre */
+body,#game{background:#111c20;color:#f4efdf}#game{grid-template-rows:9% 54% 37%}
+header{background:linear-gradient(110deg,#25332f,#1e2a2d);border-color:#89907845}.brand{font-family:Georgia,serif;font-weight:600}.brand small,.brand .han{color:#d3c7a4}.brand small{border-color:#a49f8177}
+nav .tool,.next{color:#f0e9d9;background:#384340;border-color:#89938680}.tool:hover,.next:hover{background:#526051}
+#arena{background:#62766d}.hud{background:#172725df;border:1px solid #b3c0a666;color:#fff3d4;backdrop-filter:blur(12px);box-shadow:0 .45cqw 1.3cqw #14201f44}.name small{background:#a2ad8b24;color:#e2d8bb}.hud .han,.hp small{color:#d5ddcb}.bar{background:#8b978244}.actor>svg{filter:drop-shadow(1px 0 1px #fff0b77a)}.breeze{transform-box:fill-box;transform-origin:center;animation:breeze 3s ease-in-out infinite alternate}@keyframes breeze{to{transform:skewY(5deg) rotate(2deg)}}
+footer{background:linear-gradient(105deg,#25312f,#182526);border-color:#87968166;padding-top:1.1cqw;padding-bottom:1.15cqw;gap:1.4cqw}.panel,.move{background:#ffffff08;border-color:#9ca89550;box-shadow:0 .18cqw 0 #0002}.panel{border-left:3px solid #baaa79}.turn,.translation,.translation small,.row small,.han{color:#cccfbb}.turn span:first-child{background:#c7b788;color:#20332f}.pips i{background:#65756b}.pips .lit{background:#d0bc86}#clue{font-family:Georgia,serif;font-weight:500;font-size:1.8cqw;letter-spacing:-.025em}.hook{color:#e2e5d6}.py{color:#e3d4a9}.icon{color:var(--tone);background:var(--wash)}.move::after{color:#c7caba;border-color:#728071}.move:not(:disabled):hover,.move.correct{background:#54634d}.move.miss{background:#643f47}.next{background:#d8c699;color:#202e2a}.next:hover{color:white}
+#finalePhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:0;pointer-events:none;transition:opacity 1.4s .3s}
+#game:has(.end){grid-template-rows:9% 91% 0}#arena.end{background:#c8b080}.end .land{filter:sepia(.48) saturate(1.24) brightness(1.22)}.end .dust{background-color:#ffdf6611}.end #nai{left:35.5%;bottom:19%;width:24%;height:59%;z-index:1}.end #dou{left:46%;bottom:18%;width:22%;height:50%;z-index:2}
+.end #finalePhoto.ready{opacity:1;z-index:2}.end:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#0c1719d9,#0c17196b 32%,transparent 52%),linear-gradient(0deg,#111b1ce8,transparent 40%);pointer-events:none}
+#closing{top:13%;left:4%;width:33%;text-align:left;color:#fcf4e0}#closing h1{margin:1.65cqw 0 .4cqw;font:500 4.5cqw/.99 Georgia,serif;letter-spacing:-.055em;color:inherit;text-shadow:0 2px 12px #151c1c66}#closing .han{color:#f0dfb8;letter-spacing:.12em}.verse{font:italic 1.9cqw/1.19 Georgia,serif}.verse small,#quote small{display:block;color:#ede3ca;font:400 .86cqw/1.45 "Segoe UI",sans-serif;margin-top:.55cqw}#quote{background:none;box-shadow:none;color:#fff3df;max-width:76%;bottom:5%;left:4%;padding:0;font:italic 1.78cqw/1.17 Georgia,serif}
+#game:has(.end) footer{position:absolute;bottom:5%;right:3%;padding:0;border:0;background:none;display:block;z-index:6}#game:has(.end) footer .commands,#game:has(.end) footer .panel>:not(.next){display:none}#game:has(.end) footer .panel{background:none;padding:0;border:0;box-shadow:none}#game:has(.end) .next{padding:.7cqw 1.2cqw}
+@media(prefers-reduced-motion:reduce){.breeze{animation:none}}
+</style></head><body><main id="game">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<linearGradient id="gold" x2=".7" y2="1"><stop stop-color="#ffed77"/><stop offset=".56" stop-color="#ffdb47"/><stop offset="1" stop-color="#f8b52f"/></linearGradient><linearGradient id="shell" x2=".65" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#f5f6ff"/><stop offset="1" stop-color="#bdbfec"/></linearGradient><linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#484467"/><stop offset="1" stop-color="#272940"/></linearGradient>
+<symbol id="duel" viewBox="0 0 42 42"><rect x="1" y="1" width="40" height="40" rx="13" fill="#2f5949"/><path d="M8 21l10-9h9l-9 9 4 4-5 5zm15 0 7-7 5 5-10 10h-7z" fill="#ffdc73"/></symbol>
+</defs></svg>
+<header><div class="brand"><svg aria-hidden="true"><use href="#duel"/></svg>Dongbei Duel<small>DIALECTS ON THE MOOR<span class="han">东北话对决 · Dōngběihuà duìjué</span></small></div><nav><button id="sfx" class="tool" aria-pressed="true">♪ SFX on <span class="han">音效 · Yīnxiào</span></button><button id="skip" class="tool">» Finale <span class="han">终章 · Zhōngzhāng</span></button></nav></header>
+<section id="arena" aria-label="Battle arena">
+<svg class="land" viewBox="0 0 1400 420" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#313f4b"/><stop offset=".42" stop-color="#71807f"/><stop offset=".78" stop-color="#e1c69d"/><stop offset="1" stop-color="#f6dead"/></linearGradient>
+ <radialGradient id="sunwash"><stop stop-color="#fff3bc" stop-opacity=".87"/><stop offset="1" stop-color="#ffe8a1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glen" x2=".3" y2="1"><stop stop-color="#87916e"/><stop offset=".6" stop-color="#5a7059"/><stop offset="1" stop-color="#364f45"/></linearGradient>
+ <linearGradient id="near" x2="0" y2="1"><stop stop-color="#566b52"/><stop offset="1" stop-color="#243f39"/></linearGradient>
+ <pattern id="stones" width="48" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)"><rect width="48" height="20" fill="#36433c"/><g stroke="#38483f" stroke-width="1.6"><path d="m0 2 19-1 4 5-3 4H0Z" fill="#788174"/><path d="m23 2 22-2 3 4v6H22Z" fill="#677468"/><path d="m-6 12 17-2 6 4-2 6H-6Z" fill="#56685c"/><path d="m17 12 22-3 5 7-4 4H15Z" fill="#758273"/><path d="m44 11 7 1v8h-9Z" fill="#6c7866"/></g></pattern>
+ <pattern id="grasses" width="64" height="25" patternUnits="userSpaceOnUse"><path d="m5 20 4-9-1 8 7-5m28 4 5-6-2 6" fill="none" stroke="#bac190" stroke-width="1" opacity=".42"/></pattern>
+ <filter id="mist"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1400v420H0z"/><ellipse cx="545" cy="157" rx="320" ry="133" fill="url(#sunwash)"/>
+<g filter="url(#mist)" opacity=".57" fill="#405154"><path d="M-80 9q163 34 258 15t238 22q-140 20-226 15T-45 78Z"/><path d="M421 0h1010v88q-103 8-210-20-153-34-336-22T421 0Z"/><path d="M800 96q215-24 347-5t274 6v17q-174 9-276-7T800 96Z"/></g>
+<path fill="#93a398" d="M0 169q121-30 292 14t330 8q127-30 276-28t268 28q113 16 234-7v236H0Z"/>
+<path fill="#7d9181" d="M0 192q117-26 242 3 147 32 301 20 126-10 234-23 162-19 317 9 166 35 306-13v232H0Z"/>
+<path fill="url(#glen)" d="M0 184q187 8 335 64t310 28q112-20 206-44 258-73 549-25v213H0Z"/>
+<path d="M1400 228q-225-35-429 14t-348 60q-144 13-272-18 165 53 325 37 207-17 397-72 124-29 327-15Z" fill="#a7aa79" opacity=".65"/>
+<path d="M0 277q221-29 427 28t396 4q334-102 577-67v178H0Z" fill="url(#near)"/>
+<path d="M0 317q203-40 437-2t425-6q227-61 538-55v13q-275-9-537 57-208 54-428 8T0 337Z" fill="url(#stones)" stroke="#4f5c4e" stroke-width="2"/>
+<path fill="url(#grasses)" d="M0 358q176-36 415-5t511-12q274-57 474-38v117H0Z"/>
+<g class="platform"><ellipse cx="441" cy="397" rx="173" ry="12" fill="#1e352c" opacity=".51"/><ellipse cx="1011" cy="296" rx="126" ry="8" fill="#293e34" opacity=".46"/></g>
+<g fill="none" stroke="#414f4c" stroke-linecap="round" stroke-width="2"><path d="M587 135q6-2 10 3 3-7 9-8m22 14q4-1 7 3 2-5 7-6m-84 2q5-1 8 3 3-5 7-6"/></g>
+</svg><div class="dust"></div>
+<div id="nai" class="actor idle"><svg viewBox="0 0 230 260" role="img" aria-label="Nai Long in a tailored black coat, his scarf catching the wind"><defs>
+<linearGradient id="skin" x2=".9" y2=".8"><stop stop-color="#fff0b2"/><stop offset=".65" stop-color="#f0d581"/><stop offset="1" stop-color="#cea957"/></linearGradient>
+<linearGradient id="coat" x2="1" y2=".85"><stop stop-color="#52605a"/><stop offset=".4" stop-color="#303b3c"/><stop offset="1" stop-color="#18232a"/></linearGradient>
+<linearGradient id="hair" x2=".8" y2="1"><stop stop-color="#65594c"/><stop offset=".43" stop-color="#302d2b"/><stop offset="1" stop-color="#171c20"/></linearGradient></defs>
+<g stroke="#293031" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="m86 209-4 32q-4 11 4 12h23l5-38m10-4 8 39q11 4 26-1l-11-37" fill="#252c30"/>
+<path d="m81 243-3 10q12 6 32 1v-8m23 0v8q18 4 33-1-3-7-17-10" fill="#1b2428"/>
+<path d="M96 128q-18 3-27 21l-19 68q39 14 75 8 25 8 44-2l-18-76q-4-16-21-20Z" fill="url(#coat)"/>
+<path d="m92 132-11 25 11 3-7 7 23 42 6-72m15-3 17 19-8 5 5 6-24 35" fill="#47504d"/><path d="m119 167-2 51" fill="none"/><g fill="#989982" stroke="none"><circle cx="123" cy="177" r="2.1"/><circle cx="122" cy="192" r="2.1"/><circle cx="121" cy="207" r="2.1"/></g>
+<g class="breeze"><path d="M96 126q-22 2-43-13-14-12-35-8 17 5 24 14 19 19 54 21" fill="#373832"/><path d="M88 131q-20 4-40-5t-36-5l7 6q15-1 29 8t40 7" fill="#504a3d"/></g>
+<path d="M65 80q1-43 46-47 54-4 62 34 4 18 15 25 7 6-1 14l-9 3q-6 25-43 30-42 3-59-17-12-17-11-42Z" fill="url(#skin)"/>
+<path d="M72 92q-12 27-17 22l4-27-12 8 11-25-14 4 20-26-18 3q18-19 48-25l-15-6 27 1-8-12q22 13 36 15l18-9-6 11q24 1 35-11-3 13-12 19 13 0 21-4l-12 13 13 8-16 2q9 12 4 25l-16-15-7 13-7-16-8 22-6-20-24 22 4-17-22 20 2-12Z" fill="url(#hair)"/>
+<path d="M61 62q22-27 49-28m-33 25q26-24 46-25m18 14q18 0 30-11" fill="none" stroke="#8d7d61" stroke-width="2" opacity=".65"/>
+<g class="blink"><ellipse cx="121" cy="89" rx="12" ry="15" fill="#f9ecb6"/><ellipse cx="162" cy="85" rx="10" ry="13" fill="#f9ecb6"/><g fill="#719151"><ellipse cx="125" cy="90" rx="8" ry="11"/><ellipse cx="165" cy="86" rx="6.5" ry="10"/></g><g fill="#23392c"><ellipse cx="127" cy="91" rx="3.4" ry="6"/><ellipse cx="166" cy="87" rx="2.8" ry="6"/></g><g fill="white" stroke="none"><circle cx="128" cy="85" r="2.5"/><circle cx="167" cy="82" r="2"/></g></g>
+<path d="M143 111q11 7 21-3" stroke="#7a623a" fill="none"/><path d="M75 120q24 16 67 1l9 9q-22 21-66 12l-13-11Z" fill="#49463a"/><path d="M85 130q30 10 57-2" stroke="#766e56" fill="none"/>
+<g class="loose"><path d="m82 148-11 38q-2 9 9 14l19-38" fill="url(#coat)"/><path d="m74 194 13 3q-2 13-10 13-7-1-3-16Z" fill="url(#skin)"/></g>
+<path class="armHug" d="M81 149q9-5 19 4l25 15 37-16 8 16-36 20q-8 4-17 0l-35-19Z" fill="url(#coat)"/><path class="armHug" d="m161 151 15-8q8-2 7 4 17-3 12 6-5 9-26 14Z" fill="url(#skin)"/>
+</g></svg></div>
+<div id="dou" class="actor asking"><svg viewBox="0 0 230 260" role="img" aria-label="Doubao in burgundy, holding a four-leaf clover"><defs><linearGradient id="dress" x2="1" y2=".7"><stop stop-color="#a95661"/><stop offset=".5" stop-color="#823c4e"/><stop offset="1" stop-color="#52293c"/></linearGradient>
+<linearGradient id="locks" x2=".7" y2="1"><stop stop-color="#865e48"/><stop offset=".45" stop-color="#5b3c35"/><stop offset="1" stop-color="#332a2c"/></linearGradient></defs>
+<g fill="#d6f4eb" opacity=".67" font-family="monospace" font-size="11"><text x="29" y="75">01</text><text x="179" y="52">&lt;&gt;</text><text x="190" y="123">AI</text></g><g stroke="#c1e8d9" fill="#e6f8ef" fill-opacity=".17"><circle cx="50" cy="85" r="5"/><circle cx="174" cy="82" r="8"/><circle cx="190" cy="104" r="3"/></g>
+<g stroke="#442f34" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<path d="m93 210 1 35-11 5q-2 6 21 4l6-36m17-6 3 33-7 6q7 6 23 0l-2-37" fill="#332e30"/>
+<path class="breeze" d="M127 44q31 1 34 32 3 28 24 30-5 5-14 3 5 10 23 12-14 6-32-1l12 12q-24-2-40-17-18-15-19-41Z" fill="url(#locks)"/>
+<path d="M97 114q-12 10-12 30l10 15q-13 53-35 70 23 11 51 7 26 6 59-4-17-25-35-77l9-29-19-14Z" fill="url(#dress)"/>
+<path d="M96 161q16 6 39-1l1-7q-21 4-40-1Z" fill="#513443"/><path d="M100 170q-9 42-24 57m39-59-5 60m19-59 24 56" fill="none" stroke="#b06a71" opacity=".65"/>
+<path d="M73 83q-3-36 37-41t42 34q2 25-15 37-17 14-39 4-23-9-25-34Z" fill="#f2cbb4"/>
+<path d="M68 91q-14-20-2-38 9-15 30-15 23-14 47 0 19 10 18 33l-3 18q-7 19 1 32-21-8-22-33 4-16-3-24-21 13-38 13l9-10q-16 13-30 13l-5 21Z" fill="url(#locks)"/>
+<path d="M73 61q15-20 38-19m-16 19q21-20 39-14m7 9q11 11 8 30" fill="none" stroke="#aa8267" stroke-width="2"/>
+<g class="blink"><path d="M78 89q5-6 12-1m14-2q8-6 16-1" fill="none"/><ellipse cx="84" cy="90" rx="2.6" ry="4" fill="#443c35"/><ellipse cx="110" cy="88" rx="3.2" ry="4.4" fill="#443c35"/></g>
+<path d="m96 93-2 5 4 1m-7 7q8 4 14-2" fill="none" stroke="#a86865" stroke-width="1.7"/>
+<path class="breeze" d="M130 117q18 12 40 6 17-4 31 5-17-2-29 7-18 9-42-3" fill="#46463c"/>
+<path d="M88 114q20 12 45-5l5 11q-19 19-45 11Z" fill="#504e40"/><path d="M96 123q17 4 34-5" stroke="#87775f" fill="none"/>
+<g class="loose"><path d="M135 126q9 2 9 13l-3 18q-2 8-11 7l-26-12 6-12 17 5Z" fill="url(#dress)"/><path d="M109 141q-8-10-12-8l-1 4q-10-4-9 2 4 8 17 12Z" fill="#edc6ad"/></g>
+<g transform="translate(96 128) rotate(-13)"><path d="M0 11Q0 1 2-8" stroke="#70834f" fill="none"/><g fill="#94b864" stroke="#4f6b42" stroke-width="1"><path id="leaf" d="M0 0Q-10-1-8-7q2-4 5-1 0-5 4-4 6 1-1 12Z"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(270)"/></g></g>
+<path class="armHug" d="M128 127q12 0 12 12-4 13-22 19l-23 5-4-12 25-12Z" fill="url(#dress)"/><path class="armHug" d="M94 150q-10-2-12 2l-10 3q-3 9 22 7Z" fill="#edc6ad"/>
+</g></svg></div>
+<img id="finalePhoto" alt="Nai Long and Doubao embracing on the moor at sunset">
+<div class="hud enemy"><div class="name"><div>Doubao <span class="han">豆包 · Dòubāo</span></div><small>BOSS<span>对手 · Duìshǒu</span></small></div><div class="hp"><span>HP <small>体力 · Tǐlì</small></span><span class="bar"><i id="bossbar"></i></span><output id="bosshp">100/100</output></div></div>
+<div class="hud ally"><div class="name"><div>Nai Long <span class="han">奶龙 · Nǎilóng</span></div><small>YOU<span>主角 · Zhǔjué</span></small></div><div class="hp"><span>HP <small>体力 · Tǐlì</small></span><span class="bar"><i id="herobar"></i></span><output id="herohp">100/100</output></div></div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="closing" hidden>
+<div class="verse opening">If even an embrace becomes a luxury, what is left to love?<small>若连拥抱都成了奢望，还能爱什么？<br>Ruò lián yōngbào dōu chéng le shēwàng, hái néng ài shénme?</small></div>
+<h1>DOU-NAI LOVE</h1><span class="han">豆奶之恋 · Dòunǎi zhī liàn</span></div>
+<div id="quote" hidden>Yet across the stormy moors, every question found its answer—and every distance ended in your arms.<small>可在风雨中的荒原上，每个问题都有了答案。走了那么远，终于到了你怀里。<br>Kě zài fēngyǔ zhōng de huāngyuán shàng, měi ge wèntí dōu yǒu le dá’àn. Zǒu le nàme yuǎn, zhōngyú dào le nǐ huái lǐ.</small></div></section>
+<footer><section class="panel" aria-live="polite"><div class="turn"><div class="round-label"><span id="round"></span><small id="roundpy"></small></div><b id="speaker"></b><div class="pips" id="pips" aria-hidden="true"></div></div><p id="clue"></p><p class="translation"><span id="zh" lang="zh"></span><small id="pin"></small></p><button hidden class="next" id="next"></button></section><section class="commands"><div class="row"><h2><span id="decktitle">Choose a move</span> <span class="han">选招 · Xuǎn zhāo</span></h2><small id="keyhint">KEYS 1–4 · 数字键 · Shùzìjiàn</small></div><div id="deck" class="deck"></div></section></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const moves=[
+ {word:'嘎哈',py:'Gā Há',hook:'What’s your deal?',gloss:'asking what someone’s doing',clue:'What word means ‘Wotcha doing?’ or ‘What’s your deal?’ — friendly when gentle, or ‘Wanna start something?!’ when loud?',zh:'笑着是问候，吼着像挑衅。',pin:'Xiàozhe shì wènhòu, hǒuzhe xiàng tiǎoxìn.',note:'Say “Gā Há?” softly and it’s “What are you up to?” Bark the very same words and it’s “You looking for trouble?”',example:'你嘎哈呢？',roman:'Nǐ gā há ne?',hint:'Listen for the question that changes with your tone.',icon:'<path d="M5 4h20q3 0 3 3v12q0 3-3 3h-9l-7 6v-6H5q-3 0-3-3V7q0-3 3-3z"/><path d="M11 10q4-5 8 0 1 3-4 5m0 3h.1"/>'},
+ {word:'刺挠',py:'Cì Nao',hook:'That fidgety itch',gloss:'an itch or a fidgety feeling',clue:'Which word describes that maddening mid-back itch you can’t reach — or feeling restless and antsy?',zh:'背上痒得够不着，心里也坐不住。',pin:'Bèishang yǎng de gòu bu zháo, xīnli yě zuò bu zhù.',note:'That jumper makes you itch. Waiting for the result makes you fidget. Cì Nao catches both sorts of discomfort.',example:'这毛衣穿着刺挠。',roman:'Zhè máoyī chuānzhe cì nao.',hint:'Think scratchy wool and the urge to wriggle.',icon:'<path d="M20 2 6 18h9l-3 12 15-19h-9z"/>'},
+ {word:'嘎嘎',py:'Gā Ga',hook:'Proper good',gloss:'turning up the emphasis',clue:'Which Dongbei intensifier works like British ‘proper’ or ‘bloody’ turned way up — like ‘proper good’ or ‘mega fresh’?',zh:'饺子特别香，怎么夸才够劲儿？',pin:'Jiǎozi tèbié xiāng, zěnme kuā cái gòujìnr?',note:'Gā Ga turns up the praise. Try it on dumplings: “Gā Ga xiāng!” In British English, “These are bloody lovely!”',example:'这饺子嘎嘎香！',roman:'Zhè jiǎozi gā ga xiāng!',hint:'Look for the word that makes “good” sound even better.',icon:'<path d="m16 3 3.5 9L29 15l-9.5 3.5-3.5 10-3-10L3 15l10-3z"/><path d="m26 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>'},
+ {word:'荡害',py:'Dàng Hai',hook:'Making mischief',gloss:'getting underfoot and causing a commotion',clue:'Which word means causing lively mayhem or turning the place upside down — like kids or flatmates making a proper mess?',zh:'厨房让人闹翻了，该怎么说？',pin:'Chúfáng ràng rén nào fān le, gāi zěnme shuō?',note:'Dàng Hai is what the nuisance is doing. Picture someone getting underfoot while you cook. “Pack it in, you’re making a right mess!”',example:'别在厨房荡害！',roman:'Bié zài chúfáng dàng hai!',hint:'Think of the person causing all that commotion.',icon:'<path d="M2 11q5-9 18-7 13 2 5 7-7 5-16 2-6-2 1-5 6-2 11 1M6 17q10 6 19-1m-15 6q7 3 12-1m-8 6 4 1"/>'}
+];
+const keys=moves.map((m,i)=>{
+ const b=document.createElement('button');b.className='move';b.dataset.key=i+1;
+ b.innerHTML='<span class="icon"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+m.icon+'</svg></span><span><span class="word" lang="zh">'+m.word+'</span><span class="py">'+m.py+'</span><span class="hook">'+m.hook+'</span></span>';
+ b.onclick=()=>choose(i);$('deck').append(b);return b;
+});
+let round=0, hero=100, boss=100, phase='asking', generation=0, muted=false, audio, master;
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function sound(recipe){
+ if(muted || !window.AudioContext)return;
+ try{
+ if(!audio){audio=new AudioContext();master=audio.createGain();master.gain.value=.115;master.connect(audio.destination);}
+ if(audio.state==='suspended')audio.resume().catch(()=>{});
+ let t=audio.currentTime;
+ for(const [a,b,d,w='sine'] of recipe){
+ const osc=audio.createOscillator(),env=audio.createGain();osc.type=w;osc.frequency.setValueAtTime(a,t);osc.frequency.exponentialRampToValueAtTime(b,t+d);
+ env.gain.setValueAtTime(.001,t);env.gain.exponentialRampToValueAtTime(.7,t+.012);env.gain.exponentialRampToValueAtTime(.001,t+d);
+ osc.connect(env).connect(master);osc.start(t);osc.stop(t+d);t+=d*.85;
+ }
+ }catch{}
+}
+const chime=()=>sound([[523,660,.1],[784,784,.11]]);
+$('sfx').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:.115;$('sfx').firstChild.nodeValue=muted?'♪ SFX off ':'♪ SFX on ';$('sfx').setAttribute('aria-pressed',String(!muted));chime();};
+function bars(who,hp){$(who+'bar').style.width=hp+'%';$(who+'bar').style.background=hp>50?'#399464':hp>25?'#deaa29':'#d66250';$(who+'hp').textContent=hp+'/100';}
+function setText(en,zh,py){$('clue').textContent=en;$('zh').textContent=zh;$('pin').textContent=py;}
+function lock(state){keys.forEach(k=>k.disabled=state);}
+function pose(heroState='idle',bossState='asking'){$('nai').className='actor '+heroState;$('dou').className='actor '+bossState;}
+function showQuestion(){
+ phase='asking';const m=moves[round];
+ $('roundpy').textContent=['第一轮 · Dì yī lún','第二轮 · Dì èr lún','第三轮 · Dì sān lún','第四轮 · Dì sì lún'][round];
+ $('decktitle').textContent='Choose a move';document.querySelector('.row .han').textContent='选招 · Xuǎn zhāo';$('keyhint').hidden=false;$('round').textContent='ROUND '+(round+1)+'/4';$('speaker').textContent='DOUBAO ASKS · 豆包问 · Dòubāo wèn';$('pips').innerHTML=moves.map((_,i)=>'<i class="'+(i<=round?'lit':'')+'"></i>').join('');
+ setText(m.clue,m.zh,m.pin);$('next').hidden=true;keys.forEach(k=>k.className='move');lock(false);pose();
+}
+const canvas=$('fx'),ctx=canvas.getContext('2d');let w=1,h=1,particles=[],visual=null,last=0,nextHeart=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new ResizeObserver(()=>{w=$('arena').clientWidth;h=$('arena').clientHeight;const d=Math.min(2,devicePixelRatio);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);}).observe($('arena'));
+function burst(x,y,count,colour,heart=false){
+ for(let j=0;j<(reduced?Math.min(4,count):count);j++){
+ const angle=Math.random()*Math.PI*2,speed=.04+Math.random()*.22;
+ particles.push({x,y,vx:heart?(Math.random()-.5)*.06:Math.cos(angle)*speed,vy:heart?-.12-Math.random()*.18:Math.sin(angle)*speed-.1,life:heart?3:.75,max:heart?3:.75,colour,heart,size:(heart?.007:.002)+Math.random()*.009,rotation:Math.random()*.7-.35});
+ }
+}
+function effect(kind,duration){visual={kind,duration,start:performance.now()};}
+function textTag(s,x,y,scale,colour){
+ ctx.save();ctx.translate(x*w,y*h);ctx.rotate(-.065);ctx.font='900 '+w*scale+'px system-ui';ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='#2a3938';ctx.lineWidth=w*.004;ctx.strokeText(s,0,0);ctx.fillStyle=colour;ctx.fillText(s,0,0);ctx.restore();
+}
+function drawEffect(kind,t){
+ const x=.72*w,y=.45*h;ctx.lineWidth=w*.003;ctx.lineCap='round';ctx.strokeStyle='#fff2a2';
+ if(kind==='question'||kind==='counter'){
+ const counter=kind==='counter',p=Math.min(1,t*1.28),px=(counter?.71-.39*p:.32+.4*p)*w,py=(counter?.47+.21*p:.69-.24*p)*h-Math.sin(Math.PI*p)*h*.25;
+ ctx.fillStyle=counter?'#ece5ff':'#fff8ce';ctx.strokeStyle=counter?'#786f9c':'#356b5b';ctx.beginPath();ctx.roundRect(px-w*.038,py-h*.08,w*.076,h*.15,w*.014);ctx.fill();ctx.stroke();
+ textTag(counter?'01':'? !',px/w,py/h+.035,.026,counter?'#d9cbff':'#ffdb68');
+ if(t>.6){ctx.beginPath();ctx.ellipse(counter?.32*w:x,counter?.69*h:y,(t-.6)*w*.22+1,(t-.6)*h*.42+1,0,0,7);ctx.stroke();}
+ }else if(kind==='itch'){
+ for(let j=0;j<7;j++){const a=j*.9+t*4,px=x+Math.cos(a)*w*.085,py=y+Math.sin(a)*h*.26;ctx.beginPath();ctx.moveTo(px,py);for(let k=1;k<6;k++)ctx.lineTo(px+(k%2)*w*.01,py+k*h*.023);ctx.stroke();}
+ ctx.strokeStyle='#fff393';for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(x,y,w*(.045+.013*j),h*(.10+.045*j),-.2,t*14+j,t*14+j+3.1);ctx.stroke();}
+ }else if(kind==='aura'||kind==='rise'){
+ ctx.strokeStyle='#fff2a2';for(let j=0;j<12;j++){const px=w*(.235+j*.016),py=h*(.89-((t*1.5+j*.23)%1)*.44);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+w*.003,py-h*.095);ctx.stroke();}
+ textTag(kind==='rise'?'Still standing!':'GĀ GA!',.32,.28,.022,'#ffe181');
+ textTag(kind==='rise'?'站起来了 · Zhàn qǐlái le':'嘎嘎 · Gā Ga',.32,.35,.012,'#fff8da');
+ }else if(kind==='beam'){
+ for(const [weight,c] of [[.043,'#eda445'],[.03,'#ffdc68'],[.013,'#fffad5']]){ctx.lineWidth=w*weight*(1-t*.5);ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(w*.35,h*.64);const p=Math.min(1,t*5);ctx.lineTo(w*(.35+.37*p),h*(.64-.18*p));ctx.stroke();}
+ if(t>.15){textTag('CRITICAL HIT!',.72,.18,.029,'#ffe17b');textTag('暴击 · Bàojī',.72,.24,.012,'#fff5ce');}
+ }else if(kind==='chaos'){
+ ctx.strokeStyle='#f7e1ff';for(let j=0;j<4;j++){const px=x+Math.sin(t*7+j*2)*w*.09,py=y+Math.cos(t*4+j)*h*.16;for(let k=0;k<5;k++){ctx.beginPath();ctx.ellipse(px+k*w*.001,py+k*h*.033,w*(.032-k*.006),h*.027,0,j+t*12,j+t*12+4.8);ctx.stroke();}}textTag('CHAOS!',.72,.19,.031,'#f6d2ec');textTag('闹翻天 · Nào fān tiān',.72,.25,.012,'#fff3fc');
+ }
+}
+function frame(now){
+ const dt=Math.min(.04,(now-last)/1000);last=now;ctx.clearRect(0,0,w,h);
+ if(phase==='end'&&now>nextHeart){nextHeart=now+(reduced?700:155);burst(.12+Math.random()*.76,1,2,['#e6758c','#f49b96','#db86a6'][Math.floor(Math.random()*3)],true);burst(.2+Math.random()*.62,.6,2,'#fff4b6');}
+ if(visual){const t=(now-visual.start)/visual.duration;if(t>=1)visual=null;else drawEffect(visual.kind,t);}
+ for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.heart)p.vy+=dt*.48;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,p.life*2));ctx.translate(p.x*w,p.y*h);ctx.rotate(p.rotation);const r=p.size*w;ctx.scale(r,r);ctx.fillStyle=p.colour;ctx.beginPath();
+ if(p.heart){ctx.moveTo(0,.85);ctx.bezierCurveTo(-2,-.3,-.7,-1.4,0,-.65);ctx.bezierCurveTo(.8,-1.4,1.9,-.3,0,.85);}else{ctx.moveTo(0,-1);ctx.lineTo(.23,-.23);ctx.lineTo(1,0);ctx.lineTo(.23,.23);ctx.lineTo(0,1);ctx.lineTo(-.23,.23);ctx.lineTo(-1,0);ctx.lineTo(-.23,-.23);}ctx.fill();ctx.restore();}
+ particles=particles.filter(p=>p.life>0);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function impact(x,y,colour){burst(x,y,28,colour);$('arena').classList.add('shaking');sound([[148,46,.16,'triangle']]);}
+async function choose(i){
+ if(phase!=='asking')return;
+ const ticket=generation, active=()=>ticket===generation;
+ phase='moving';$('next').hidden=true;lock(true);keys.forEach(k=>k.className='move');chime();
+ const target=moves[round],picked=moves[i];
+ if(i!==round){
+ keys[i].classList.add('miss');pose('idle','counterAttack');effect('counter',680);sound([[490,220,.23,'triangle']]);
+ await wait(480);if(!active())return;
+ hero=Math.max(1,hero-25);bars('hero',hero);pose('hitAndRise','idle');impact(.32,.68,'#ffe295');
+ $('speaker').textContent='TRY AGAIN · 再试试 · Zài shìshi';setText(picked.py+' is for '+picked.gloss+'. '+target.hint,picked.example,picked.roman);
+ await wait(480);if(!active())return;effect('rise',900);sound([[220,330,.15],[330,550,.24]]);
+ await wait(925);if(!active())return;$('arena').classList.remove('shaking');pose();phase='asking';lock(false);
+ $('next').hidden=false;$('next').textContent='Read clue again · 重读 · Chóngdú';return;
+ }
+ keys[i].classList.add('correct');$('next').hidden=true;pose('attackLunge','idle');sound([[250,780,.32,'triangle']]);
+ if(i===2){effect('aura',740);await wait(740);if(!active())return;}
+ effect(['question','itch','beam','chaos'][i],950);
+ await wait(i===0?630:180);if(!active())return;
+ boss-=25;bars('boss',boss);pose('idle','hitFlash');impact(.72,.45,['#c9ffe1','#ffeb72','#ffda62','#ecd0f2'][i]);
+ $('speaker').textContent='DIRECT HIT · 命中 · Mìngzhòng';setText(picked.note,picked.example,picked.roman);
+ await wait(350);if(!active())return;if(i===1)pose('idle','jitter');
+ await wait(600);if(!active())return;$('arena').classList.remove('shaking');pose();phase='feedback';
+ $('next').textContent=round===3?'See the finale · 终章 · Zhōngzhāng':'Next round → 下一轮 · Xià yì lún';$('next').hidden=false;$('next').focus();
+ if(round===3){await wait(9000);if(active()&&phase==='feedback')finale();}
+}
+function finale(){
+ if(phase==='end')return;generation++;phase='end';boss=0;bars('boss',boss);lock(true);visual=null;particles=[];pose('hugging','hugging');
+ $('arena').className='end';$('closing').hidden=false;$('quote').hidden=false;$('skip').disabled=true;
+ $('round').textContent='FINALE';$('roundpy').textContent='终章 · Zhōngzhāng';$('decktitle').textContent='Your four moves';document.querySelector('.row .han').textContent='四招 · Sì zhāo';$('keyhint').hidden=true;$('speaker').textContent='奶龙 × 豆包 · Nǎilóng × Dòubāo';$('pips').innerHTML='';
+ setText('“Proper good!” says Doubao. “Come here, you. Give us a cuddle.”','“嘎嘎好！”豆包说，“来，抱一个！”','“Gā ga hǎo!” Dòubāo shuō, “Lái, bào yí ge!”');
+ $('next').hidden=false;$('next').textContent='↻ Play Again · 再来 · Zàilái';$('next').focus();sound([[392,392,.2],[494,494,.22],[587,587,.22],[659,659,.3],[587,587,.23],[784,784,.62]]);
+}
+function reset(){generation++;round=0;hero=boss=100;bars('hero',hero);bars('boss',boss);particles=[];visual=null;$('arena').className='';$('closing').hidden=true;$('quote').hidden=true;$('skip').disabled=false;showQuestion();keys[0].focus();}
+$('next').onclick=()=>{if(phase==='end'){chime();reset();}else if(phase==='feedback'){if(round===3)finale();else{chime();round++;showQuestion();keys[0].focus();}}else if(phase==='asking')showQuestion();};
+$('skip').onclick=finale;
+document.addEventListener('keydown',e=>{if(!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&/^[1-4]$/.test(e.key))choose(Number(e.key)-1);});
+const photo=$('finalePhoto');
+photo.addEventListener('load',()=>photo.classList.add('ready'));
+photo.src='finale.jpg';
+showQuestion();
+</script></body></html>
+
